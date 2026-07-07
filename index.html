@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour Tiffany 💖 | Stay Strong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. FOND & ANIMATIONS GLOBALES
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a18cd1, #fbc2eb, #8fd3f4);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #2d3436;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glowing-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      filter: blur(15px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .orb-1 { width: 300px; height: 300px; top: -50px; left: -100px; animation: floatOrb 8s infinite alternate ease-in-out; }
+    .orb-2 { width: 400px; height: 400px; bottom: -100px; right: -150px; animation: floatOrb 12s infinite alternate-reverse ease-in-out; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 50px) scale(1.2); }
+    }
+
+    /* ==========================================================================
+       2. CONTENEUR & APPARITION FLUIDE
+       ========================================================================== */
+    .container {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       3. MINI LECTEUR ENHYPEN (CLIQUABLE)
+       ========================================================================== */
+    .music-player {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 10px 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-player:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .music-player.playing .music-icon {
+      animation: none;
+      box-shadow: 0 0 10px rgba(255, 107, 129, 0.6);
+    }
+
+    .music-icon {
+      width: 30px;
+      height: 30px;
+      background: #ff6b81;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 12px;
+      animation: pulse 2s infinite;
+      transition: all 0.3s ease;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 107, 129, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 107, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 107, 129, 0); }
+    }
+
+    .music-info p { margin: 0; font-size: 0.9rem; text-align: left; }
+    .music-info .song { font-weight: 700; color: #2d3436; }
+    .music-info .artist { font-size: 0.8rem; color: #636e72; }
+
+    /* ==========================================================================
+       4. EN-TÊTE & CARTE MESSAGE PREMIUM
+       ========================================================================== */
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      color: #fff;
+      font-size: 4.5rem;
+      text-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      margin-bottom: 5px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    .message-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.3));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-top: 1px solid rgba(255,255,255,0.8);
+      border-left: 1px solid rgba(255,255,255,0.8);
+      margin-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
+      transform: skewX(-20deg);
+      animation: shine 6s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      20% { left: 200%; }
+      100% { left: 200%; }
+    }
+
+    .message-card h2 {
+      color: #d63031;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .message-card p {
+      line-height: 1.9;
+      font-size: 1.2rem;
+      color: #2d3436;
+      margin-bottom: 35px;
+      font-weight: 300;
+    }
+
+    /* BOUTON GLOWING */
+    button {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 117, 140, 0.5);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 117, 140, 0.7);
+    }
+
+    /* ==========================================================================
+       5. GALERIE SCRAPBOOK AVEC EFFET 3D (TILT)
+       ========================================================================== */
+    .enhypen-gallery h2 {
+      color: #fff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+
+    .gallery-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      perspective: 1000px;
+    }
+
+    .polaroid-wrapper { position: relative; }
+    .wrapper-1 { transform: rotate(-4deg); }
+    .wrapper-2 { transform: translateY(20px) rotate(3deg); }
+    .wrapper-3 { transform: rotate(-2deg); }
+
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 80px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      backdrop-filter: blur(2px);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .wrapper-2 .tape { transform: translateX(-50%) rotate(4deg); }
+    .wrapper-3 .tape { transform: translateX(-50%) rotate(-1deg); }
+
+    .polaroid {
+      background: #fff;
+      padding: 15px 15px 45px 15px;
+      border-radius: 2px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      width: 250px;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+      pointer-events: none;
+    }
+
+    .polaroid p {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      color: #2d3436;
+      font-size: 1.4rem;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       6. ANIMATION DE PARTICULES JS
+       ========================================================================== */
+    .magic-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: magicFly 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes magicFly {
+      0% { transform: translate(0, 0) scale(0); opacity: 1; }
+      50% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Lecteur YouTube totalement invisible -->
+<div id="yt-player" style="display: none; position: absolute;"></div>
+
+<div class="glowing-orb orb-1"></div>
+<div class="glowing-orb orb-2"></div>
+
+<div class="container">
+
+  <!-- Mini lecteur de musique cliquable -->
+  <div class="music-player fade-in" id="music-btn">
+    <div class="music-icon" id="music-icon">▶</div>
+    <div class="music-info">
+      <p class="song">Polaroid Love</p>
+      <p class="artist">Chargement... ⏳</p>
+    </div>
+  </div>
+
+  <header class="fade-in delay-1">
+    <h1>Coucou Tiffany ! ✨</h1>
+    <p class="subtitle">Juste un petit rappel que tu es la meilleure.</p>
+  </header>
+
+  <section class="message-card fade-in delay-2">
+    <h2>On est tous avec toi ! 💕</h2>
+    <p>
+      Peu importe les moments de doute ou la fatigue, n'oublie jamais à quel point tu es une personne forte et brillante. Tu as un entourage qui t'aime énormément ! Prends une grande inspiration, lance ta playlist ENHYPEN préférée, et avance à ton rythme. Tu déchires ! 🌟
+    </p>
+    <button id="hug-btn">Découvre ta surprise 🌸</button>
+  </section>
+
+  <section class="enhypen-gallery fade-in delay-3">
+    <h2>Un peu de force avec ENHYPEN 🧛‍♂️🔥</h2>
+    <div class="gallery-grid">
+
+      <div class="polaroid-wrapper wrapper-1">
+        <div class="tape"></div>
+        <div class="polaroid" data-tilt>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNFWCL_IhZSDf9CNk9jIH7AN4EORQP1L6NziHAY3uLlg&s=10" alt="Enhypen Pic 1">
+          <p>Fighting ! 💪</p>
+        </div>
+      </div>
+
+      <div class="polaroid-wrapper wrapper-2">
+        <div class="tape"></div>
+        <div class="polaroid" data-tilt>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReXcWqDM0nUd33589N3wDIqZoJuyAG8kyEUKzAFjA8OQiOwHvl4Hy85OBx&s=10" alt="Enhypen Pic 2">
+          <p>Engene Forever ✨</p>
+        </div>
+      </div>
+
+      <div class="polaroid-wrapper wrapper-3">
+        <div class="tape"></div>
+        <div class="polaroid" data-tilt>
+          <img src="https://cdn.shopify.com/s/files/1/0469/3927/5428/files/1ffa5fa6556f1f05a638ae9ebb079f75.jpg?v=1722848872" alt="Enhypen Pic 3">
+          <p>Garde le sourire 😊</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<script>
+  // --- LECTEUR SANS TÉLÉCHARGEMENT (YOUTUBE API) ---
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var player;
+  var isPlayerReady = false;
+  const musicBtn = document.getElementById('music-btn');
+  const musicIcon = document.getElementById('music-icon');
+  const artistText = document.querySelector('.artist');
+  let isPlaying = false;
+
+  function onYouTubeIframeAPIReady() {
+    // ID de la vidéo Polaroid Love sur YouTube : msralQA5Lp8
+    player = new YT.Player('yt-player', {
+      height: '0',
+      width: '0',
+      videoId: 'msralQA5Lp8',
+      playerVars: {
+        'playsinline': 1,
+        'controls': 0
+      },
+      events: {
+        'onReady': onPlayerReady
+      }
+    });
+  }
+
+  function onPlayerReady(event) {
+    isPlayerReady = true;
+    artistText.innerText = 'Clique pour écouter ! 🎧';
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlayerReady) return;
+
+      if (isPlaying) {
+        player.pauseVideo();
+        musicIcon.innerText = '▶';
+        artistText.innerText = 'Clique pour écouter ! 🎧';
+        musicBtn.classList.remove('playing');
+      } else {
+        player.playVideo();
+        musicIcon.innerText = '⏸';
+        artistText.innerText = 'ENHYPEN (엔하이픈)';
+        musicBtn.classList.add('playing');
+      }
+      isPlaying = !isPlaying;
+    });
+  }
+
+  // --- CODE EFFET 3D (TILT) ---
+  const cards = document.querySelectorAll('.polaroid');
+
+  cards.forEach(card => {
+    const wrapper = card.parentElement;
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -15;
+      const rotateY = ((x - centerX) / centerX) * 15;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+      card.style.zIndex = "50";
+      wrapper.style.zIndex = "50";
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s ease';
+      card.style.transform = '';
+      card.style.zIndex = "1";
+      wrapper.style.zIndex = "1";
+
+      setTimeout(() => {
+        card.style.transition = 'transform 0.1s ease, box-shadow 0.3s ease';
+      }, 500);
+    });
+  });
+
+  // --- CODE PARTICULES MAGIQUES ---
+  document.getElementById('hug-btn').addEventListener('click', function(e) {
+    const btnRect = this.getBoundingClientRect();
+    const startX = btnRect.left + (btnRect.width / 2);
+    const startY = btnRect.top + (btnRect.height / 2);
+
+    const cuteThings = ['💖', '✨', '🌸', '🧛‍♂️', '🎸', '🌟', '🔮', 'Engene!', 'Tiffany 💕', '🦊'];
+
+    for(let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('magic-particle');
+      particle.innerText = cuteThings[Math.floor(Math.random() * cuteThings.length)];
+
+      particle.style.left = startX + 'px';
+      particle.style.top = startY + 'px';
+
+      const tx = (Math.random() - 0.5) * 600;
+      const ty = (Math.random() - 1) * 800;
+      particle.style.setProperty('--tx', `${tx}px`);
+      particle.style.setProperty('--ty', `${ty}px`);
+
+      particle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 3000);
+    }
+
+    this.innerText = "Encore un peu de magie ? 🥰";
+  });
+</script>
+</body>
+</html>
